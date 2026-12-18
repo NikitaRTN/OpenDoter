@@ -35,8 +35,6 @@ def app_cache_root() -> str:
     override = os.environ.get("OPENDOTER_CACHE_DIR")
     if override:
         return override
-    if os.environ.get("VERCEL"):
-        return os.path.join(tempfile.gettempdir(), "opendoter_cache")
     return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cache")
 
 

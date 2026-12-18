@@ -5,9 +5,7 @@
 ## Структура
 
 ```
-app.py             # локальный HTTP-сервер сайта (только stdlib)
-api/index.py       # serverless-точка входа для Vercel
-vercel.json        # конфигурация автодеплоя сайта на Vercel
+app.py             # HTTP-сервер сайта (только stdlib Python)
 src/               # роутинг, API-клиент, хелперы, компоненты, views, клиентский JS
 css/               # стили
 assets/, vision/   # статика
@@ -34,9 +32,8 @@ python -m pip install -r parser-master/requirements.txt
 
 Сайт работает только на стандартной библиотеке Python 3.10+ — Java, PHP и Node.js не нужны.
 
-## Деплой на Vercel (бесплатный план Hobby)
+## Настройка адреса API
 
-1. В Vercel нажмите **Add New → Project** и импортируйте `NikitaRTN/OpenDoter` — каждый push в `main` будет деплоиться автоматически.
-2. В **Settings → Environment Variables** укажите адрес вашего запущенного API (`parser-master/`):
-   - `OPENDOTER_API_BASE` — URL API-сервера (например, `https://api.example.com`).
-   *(Папка `parser-master/` исключена из serverless-бандла в `vercel.json`, поэтому сам сайт остаётся лёгким и быстро стартует на бесплатном Vercel Hobby.)*
+По умолчанию сайт обращается к `http://127.0.0.1:8080`. Для другого хоста/VPS задайте переменную окружения:
+
+- `OPENDOTER_API_BASE` — URL запущенного API (`parser-master/`).
