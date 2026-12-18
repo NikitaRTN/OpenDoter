@@ -1,8 +1,21 @@
 ﻿# Runtime/cache data
 cache/
-
-# API server is tracked as a Git submodule.
+parser-master/data/
+parser-master/target/
 
 # Python launcher/test bytecode
 __pycache__/
 *.py[cod]
+*.pyo
+*.log
+*.tmp
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Replay and generated parser files
+*.dem
+*.dem.bz2
+*.jsonl
