@@ -1,8 +1,7 @@
-"""Launch the PHP site, avoiding occupied or Windows-reserved ports."""
+"""Launch the OpenDoter Python site, avoiding occupied or Windows-reserved ports."""
 import argparse
 import os
 from pathlib import Path
-import shutil
 import socket
 import subprocess
 import sys
@@ -44,7 +43,7 @@ def wait_ready(process, url, timeout=15):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if process.poll() is not None:
-            raise RuntimeError("PHP exited before the site started. Check the error above.")
+            raise RuntimeError("The site exited before it started. Check the error above.")
         try:
             with opener.open(url, timeout=1) as response:
                 if response.status == 200 and response.headers.get("X-OpenDoter-Service") == "site":
@@ -59,10 +58,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--open-browser", action="store_true")
     args = parser.parse_args()
-    php = shutil.which("php")
-    if not php:
-        print("ERROR: PHP 8.1+ was not found in PATH.", file=sys.stderr)
-        return 1
     process = None
     try:
         configured = os.environ.get("SITE_PORT") or None
@@ -70,7 +65,7 @@ def main():
         url = f"http://127.0.0.1:{port}/"
         if configured is None and port != 8000:
             print(f"Port 8000 is unavailable; using {port} instead.", flush=True)
-        process = subprocess.Popen([php, "-S", f"127.0.0.1:{port}", "-t", str(ROOT), str(ROOT / "index.php")], cwd=ROOT)
+        process = subprocess.Popen([sys.executable, str(ROOT / "app.py"), str(port)], cwd=ROOT)
         wait_ready(process, url)
         print(f"OpenDoter site: {url} (Ctrl+C to stop)", flush=True)
         if args.open_browser:

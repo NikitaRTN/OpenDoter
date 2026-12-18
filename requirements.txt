@@ -1,0 +1,1 @@
+# OpenDoter web site uses Python standard library only (no pip dependencies).
